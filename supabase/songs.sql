@@ -215,7 +215,7 @@ $$;
 revoke all on function public.song_similar(text, int) from public;
 grant execute on function public.song_similar(text, int) to anon, authenticated;
 
--- ---------- seed: the 431 catalog songs (re-runnable) ----------
+-- ---------- seed: the 441 catalog songs (re-runnable) ----------
 insert into public.song_catalog (id,title,artist,language,genre,album,year,popularity) values
 ('3MjUtNVVq3C8Fn0MP3zhXa','...Baby One More Time','Britney Spears','English','Pop','...Baby One More Time (Deluxe Version)',1998,2),
 ('6b8Be6ljOzmkOmFslEb23P','24K Magic','Bruno Mars','English','Pop','24K Magic',2016,1),
@@ -322,6 +322,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('3PfIrDoz19wz7qK7tYeu62','Don''t Start Now','Dua Lipa','English','Pop','Don''t Start Now - Single',2019,3),
 ('27xkOIER6uDLKALIelHylZ','Don’t Say You Love Me','Jin','English','K-Pop','Echo',2025,1),
 ('47isJpIIO8m7BJEhiFhnaf','double take','Dhruv','English','Pop','double take - Single',2019,1),
+('3wfujdbamR3Z46F4xav7LM','Drive','The Cars','English','Rock','Complete Greatest Hits',1984,1),
 ('0OhafDbJz8ZytEGmhWYWoA','Drops of Jupiter','Train','English','Pop','Alive at Last (Live)',2004,1),
 ('6Pnf0VIWVFTZqRNytCpfDr','Ear Candy','Malvika.online','English','Pop','Ear Candy - Single',2026,1),
 ('7INi4pMPG4IE0Smx5y4KVf','Easy Lover','Philip Bailey & Phil Collins','English','R&B / Soul','Chinese Wall (Bonus Track)',1984,1),
@@ -346,6 +347,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('7ab0HieXGKChMstA42bn69','Foolmuse','Peter Cat Recording Co.','English','Alternative / Indie','Beta',2024,1),
 ('3sYDVtqO35oRSOIMx7dOqR','Freak','Lana Del Rey','English','Alternative / Indie','Honeymoon',2015,1),
 ('5tVA6TkbaAH9QMITTQRrNv','Free Fallin''','Tom Petty','English','Rock','Greatest Hits',1989,1),
+('7iNIg7XDEaYECfWD5dJ9Va','Friends','Justin Bieber','English','Pop','Friends - Single',2017,1),
 ('50G9IOZlYuvtcdalWgl7se','Fuego','Bassjackers','English','Electronic / Dance','Fuego - Single',2025,1),
 ('25OmkVXG16xogP8xdZoVT2','Ganga Kinare','Bunny & Sagar','Hindi','Unknown','',null,1),
 ('3AjSSQpr1vU1S7FpmO24NP','Gawara','Abdul Hannan and Shahmeer Raza Khan','Urdu','Pop','Gawara - Single',2022,1),
@@ -366,6 +368,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('1dKUibfoGwiApjEYJhB9R2','High Hopes 3000','ROLE MODEL','English','Pop','Chuck Timely & The Hourglass',2026,1),
 ('2w4DsbZ0oKgzkdgPe19L1l','highly favored','Chase Shakur','English','R&B / Soul','highly favored - Single',2026,1),
 ('3d0WouFnFmr0K3kjeza3fF','Hips Don’t Lie','Shakira, Ed Sheeran & Beéle','English','Pop Latino','Oral Fixation, Vol. 2 (Expanded Edition)',2005,1),
+('6jdOi5U5LBzQrc4c1VT983','Hold On, We''re Going Home','Drake','English','Hip-Hop / Rap','Nothing Was the Same (Deluxe)',2013,1),
 ('55l73rMvxdjkFSDjEKhyWG','Hollow','emma who?','English','Indie Pop','heaven won''t be knocking at your door',2026,1),
 ('7DcJ6fEBb7BaKuYKTwiDxK','Homage','Mild High Club','English','Alternative / Indie','Skiptracing',2016,1),
 ('1fffWiFwKibt8lvSlGz9SG','HOMESICK','HILDE','English','Pop','HOMESICK - Single',2024,1),
@@ -397,6 +400,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('1zVsw1SqQKgtzE4aqmE8nE','Idol','YOASOBI','English','J-Pop','Idol - Single',2023,1),
 ('2kJwzbxV2ppxnQoYw4GLBZ','If the World Was Ending','Bruno Mars','English','Pop','If The World Was Ending (Remixes) [feat. Julia Michaels] - EP',2019,1),
 ('3KfbEIOC7YIv90FIfNSZpo','In My Life - Remastered','The Beatles','English','Rock','Rubber Soul (Remastered 2009)',1965,2),
+('18AXbzPzBS8Y3AkgSxzJPb','In the Air Tonight','Phil Collins','English','Rock','Face Value (Deluxe Edition)',1981,1),
 ('60a0Rd6pjrkxjPbaKzXjfq','In the End','Linkin Park','English','Alternative / Indie','Hybrid Theory (Deluxe Edition)',2000,1),
 ('62zFEHfAYl5kdHYOivj4BC','International Love','Pitbull','English','Pop','Planet Pit (Deluxe Version)',2011,1),
 ('6Qyc6fS4DsZjB2mRW9DsQs','Iris','Goo Goo Dolls','English','Pop','Dizzy Up the Girl',1998,2),
@@ -424,6 +428,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('2pUpNOgJBIBCcjyQZQ00qU','Let Her Go','Passenger','English','Singer/Songwriter','All the Little Lights',2012,1),
 ('2X485T9Z5Ly0xyaghN73ed','Let It Happen','Tame Impala','English','Alternative / Indie','Currents',2015,1),
 ('2qxmye6gAegTMjLKEBoR3d','Let Me Down Slowly','Alec Benjamin','English','Pop','Narrated for You',2018,1),
+('3YTwCVfJHxdzHbdz1ADCTI','Let Me Go','Latimore','English','Blues','It Ain''t Where You Been',1977,1),
 ('4kte3OcW800TPvOVgrLLj8','Let Me Love You (Until You Learn to Love Yourself)','Ne-Yo','English','Electronic / Dance','R.E.D.',2012,1),
 ('3wQKgH0pIudkYFo14jXVb0','Let''s Do It','Minako Yoshida','Japanese','J-Pop','Let''s Do It',1978,1),
 ('6Xe9wT5xeZETPwtaP2ynUz','Levels','Avicii','English','Electronic / Dance','Levels - EP',2011,1),
@@ -456,6 +461,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('3IDc87lrpEHWFBASmgTgFV','Mercy Mercy Me (The Ecology)','Marvin Gaye','English','R&B / Soul','What''s Going On',1971,1),
 ('6GyFP1nfCDB8lbD2bG0Hq9','Midnight City','M83','English','Electronic / Dance','Hurry Up, We''re Dreaming',2011,1),
 ('37NPLfEZQQ0rZTa9SRqWBL','Midnight Cruisin''','Kingo Hamada','Japanese','Unknown','',null,1),
+('37UCSVSqiPGdR1DijOFyYY','Midnight Sun','Zara Larsson','English','Pop','Midnight Sun',2025,1),
 ('71pFw48rIGZRAMbtWbA2XJ','Miss Romantic','Cleo Sol','English','R&B / Soul','Heaven',2023,1),
 ('0aSf9IRbXwZsQryKrsFcFy','Morning After Dark','Nelly Furtado','English','Pop','Shock Value II',2009,1),
 ('6TT7B4MigCJCc0tqKYEpZC','Moves','Suki Waterhouse','English','Alternative / Indie','I Can''t Let Go',2021,1),
@@ -485,6 +491,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('0vItJLwvxJzu5PPw6o62A6','Our House - Demo','Graham Nash & Joni Mitchell','English','Rock','Déjà Vu (50th Anniversary Deluxe Edition)',1970,1),
 ('7MmG8p0F9N3C4AXdK6o6Eb','Outside','Ellie Goulding','English','Electronic / Dance','Motion',2014,2),
 ('3m083t4HzUoU5jv5EQzIr8','Pahado Ki Sard Hawa','Rawmats & Krishna Singh','Hindi','Indian Pop','Pahado Ki Sard Hawa - Single',2026,1),
+('4Mr1kvqFKseh4iKiB5GoYx','Paint The Picture','Aaron Frazer','English','Soul','Corners - EP',2026,1),
 ('0tgVpDi06FyKpA1z0VMD4v','Perfect','Ed Sheeran','English','Pop','÷ (Deluxe)',2017,2),
 ('77D0gduGbVpmLLeqZpXEP1','Phir Se Milenge','Aeymanntara & Amar Kashyap','Hindi','Indie Pop','Phir Se Milenge - Single',2026,1),
 ('7mVREWqbljHlbmTXSKl1zs','Pina Colada','Rupert Holmes','English','Urbano latino','Piña Colada - Single',2022,1),
@@ -572,6 +579,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('1QbOvACeYanja5pbnJbAmk','Take Me Home, Country Roads','John Denver','English','Singer/Songwriter','The Windstar Greatest Hits',1971,1),
 ('4w8niZpiMy6qz1mntFA5uM','Taki Taki','DJ Snake with Selena Gomez, Ozuna, and Cardi B','English','Urbano latino','Ozu Vivo (Live)',2018,1),
 ('1IIzlkKTsF7YEpKKluX1pz','Talk 2 Me','Montell Fish','English','Christian','Talk 2 Me - Single',2021,1),
+('1JDWCDg0aeKNNwI2qtwQaT','Tea For Two','Oscar Peterson Trio','English','Jazz','The Complete Mercury/Clef Recordings',2008,1),
 ('67Hna13dNDkZvBpTXRIaOJ','Teardrop','Massive Attack','English','Electronic / Dance','Mezzanine',1998,1),
 ('48Ix6ReYdJf2H4mKb3TIpj','Tera Hone Laga Hoon','Atif Aslam and Alisha Chinai','Hindi','Bollywood','Ajab Prem Ki Ghazab Kahani (Original Motion Picture Soundtrack)',2009,1),
 ('5GfZTeR24ugCddSRj0BKU9','Tere Bin Laage','Rashmeet Kaur','Hindi','Indian Pop','Tere Bin Laage (Lofi Flip) - Single',2024,1),
@@ -594,6 +602,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('1ndGB6rvxKYN9seCYO1dTF','The Zephyr Song','Red Hot Chili Peppers','English','Alternative / Indie','By the Way',2002,1),
 ('0WQiDwKJclirSYG9v5tayI','There Is A Light That Never Goes Out','The Smiths','English','Alternative / Indie','The Queen Is Dead',1986,1),
 ('291EE0CgyNOXAGneMelSuE','There''s Nothing Holding Me Back','Shawn Mendes','English','Unknown','',null,1),
+('4skknrc3sJqaPTtUr2cwFq','These Arms of Mine','Otis Redding','English','R&B / Soul','The Very Best of Otis Redding',1962,1),
 ('6M31fPFCYB8Job3MCjjrDV','They Don''t Know About Us','One Direction','English','Pop','Take Me Home (Yearbook Edition)',2012,1),
 ('34gCuhDGsG4bRPIf9bb02f','Thinking Out Loud','Ed Sheeran','English','Pop','x (Wembley Edition)',2014,1),
 ('2JEgJc3qlzTr96IBqfeulB','This Is All I Have for You','Makoto Matsushita','Japanese','Unknown','',null,1),
@@ -610,6 +619,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('6Qb7YsAqH4wWFUMbGsCpap','Training Season','Dua Lipa','English','Pop','Training Season - Single',2024,4),
 ('6hcXtEoIWQErXqyvOMZnLs','Training Season (Acoustic Version)','Dua Lipa','English','Pop','Training Season (Acoustic Version) - Single',2023,1),
 ('3S7HNKPakdwNEBFIVTL6dZ','Treacherous (Taylor''s Version)','Taylor Swift','English','Pop','Red (Taylor’s Version) [+ A Message from Taylor]',2021,1),
+('0ryoOkpaDeSQRoYQGGJAxn','Trouble, Heartaches & Sadness','Ann Peebles','English','Soul','Straight from the Heart',1972,1),
 ('1kS9d4x0ftbfq65eaBGSCT','Try','Nelly Furtado','English','Pop','Folklore',2003,1),
 ('5kR2eJal3foVQ48L1Dp4hh','Trying Things','Odeal','English','R&B / Soul','For A Good Time...',2026,1),
 ('4uAQEXmgvtEDKQgeyYrlUd','Tum Se Tum Tak','Niyam','Hindi','Indie Pop','Tum Se Tum Tak - Single',2026,1),
