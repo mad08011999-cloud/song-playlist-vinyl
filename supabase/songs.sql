@@ -215,7 +215,7 @@ $$;
 revoke all on function public.song_similar(text, int) from public;
 grant execute on function public.song_similar(text, int) to anon, authenticated;
 
--- ---------- seed: the 451 catalog songs (re-runnable) ----------
+-- ---------- seed: the 457 catalog songs (re-runnable) ----------
 insert into public.song_catalog (id,title,artist,language,genre,album,year,popularity) values
 ('3MjUtNVVq3C8Fn0MP3zhXa','...Baby One More Time','Britney Spears','English','Pop','...Baby One More Time (Deluxe Version)',1998,2),
 ('6b8Be6ljOzmkOmFslEb23P','24K Magic','Bruno Mars','English','Pop','24K Magic',2016,1),
@@ -293,6 +293,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('2AogRMqARWyUP7VQ3gmSoY','Can’t Fight the Moonlight','LeAnn Rimes','English','Soundtrack','Coyote Ugly (Soundtrack from the Motion Picture)',2000,1),
 ('4VP8nqMq7eN3vMnuAaptax','Capo','Mustafa & Sampha','English','Unknown','',null,1),
 ('4R2kfaDFhslZEMJqAFNpdd','cardigan','Taylor Swift','English','Alternative / Indie','folklore',2020,1),
+('4vDE5oIHdBzhQ0tp8VLMoH','CD is dead','KIRK','English','Unknown','',null,1),
 ('0AIpGG5dxEgnAymhdJRSZ0','Champagne Coast','Blood Orange','English','Alternative / Indie','Coastal Grooves (Bonus Track Version)',2011,2),
 ('5Y0uBJtDX6lJNUm6YybDnX','CHAN MAHIYA - ACOUSTIC','Abdullah Maharvi, Annural Khalid','Urdu','Singer/Songwriter','CHAN MAHIYA (ACOUSTIC) - Single',2025,1),
 ('27SdWb2rFzO6GWiYDBTD9j','Cheap Thrills','Sia','English','Pop','This Is Acting',2015,1),
@@ -327,11 +328,13 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('3PfIrDoz19wz7qK7tYeu62','Don''t Start Now','Dua Lipa','English','Pop','Don''t Start Now - Single',2019,3),
 ('27xkOIER6uDLKALIelHylZ','Don’t Say You Love Me','Jin','English','K-Pop','Echo',2025,1),
 ('47isJpIIO8m7BJEhiFhnaf','double take','Dhruv','English','Pop','double take - Single',2019,1),
+('2QA08xAZOyqXUVXdtjuDLQ','Dreaming (Extended Mix)','ANDATA','English','Trance','Dreaming - Single',2026,1),
 ('3wfujdbamR3Z46F4xav7LM','Drive','The Cars','English','Rock','Complete Greatest Hits',1984,1),
 ('0OhafDbJz8ZytEGmhWYWoA','Drops of Jupiter','Train','English','Pop','Alive at Last (Live)',2004,1),
 ('6Pnf0VIWVFTZqRNytCpfDr','Ear Candy','Malvika.online','English','Pop','Ear Candy - Single',2026,1),
 ('7INi4pMPG4IE0Smx5y4KVf','Easy Lover','Philip Bailey & Phil Collins','English','R&B / Soul','Chinese Wall (Bonus Track)',1984,1),
 ('4Zy6m1QjUivLl8Zt7E8uxr','Edge of the Earth','The Beaches','English','Alternative / Indie','Blame My Ex',2023,1),
+('67RRUSRFBoA0qd6Tvoiu9N','Elevator','THISO','English','Electronic / Dance','Elevator - EP',2026,1),
 ('5zpubzwKoDQupHOCI6kgMf','Enter Sandman','Metallica','English','Metal','Metallica (Deluxe Box Set)',1991,1),
 ('6me7F0aaZjwDo6RJ5MrfBD','Evergreen','Richy Mitch & The Coal Miners','English','Singer/Songwriter','Evergreen (feat. Caamp) - Single',2024,1),
 ('1di1BEgJYzPvXUuinsYJGP','Everybody (Backstreet''s Back)','Backstreet Boys','English','Pop','Backstreet Boys',1997,2),
@@ -354,6 +357,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('5tVA6TkbaAH9QMITTQRrNv','Free Fallin''','Tom Petty','English','Rock','Greatest Hits',1989,1),
 ('7iNIg7XDEaYECfWD5dJ9Va','Friends','Justin Bieber','English','Pop','Friends - Single',2017,1),
 ('50G9IOZlYuvtcdalWgl7se','Fuego','Bassjackers','English','Electronic / Dance','Fuego - Single',2025,1),
+('1lVOsllJHEsO9YIfzAaCmm','FULL POWER (Extended Mix)','Gonzi & Creeds','English','Hardcore','FULL POWER - Single',2025,1),
 ('25OmkVXG16xogP8xdZoVT2','Ganga Kinare','Bunny & Sagar','Hindi','Unknown','',null,1),
 ('3AjSSQpr1vU1S7FpmO24NP','Gawara','Abdul Hannan and Shahmeer Raza Khan','Urdu','Pop','Gawara - Single',2022,1),
 ('11mwFrKvLXCbcVGNxffGyP','Genie in a Bottle','Christina Aguilera','English','Pop','Christina Aguilera (Expanded Edition)',1999,2),
@@ -493,6 +497,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('1BLOVHYYlH4JUHQGcpt75R','Ode To The Mets','The Strokes','English','Pop','Skinwalkers IV - Single',2014,1),
 ('4n7jnSxVLd8QioibtTDBDq','On My Way','Alan Walker','English','Electronic / Dance','On My Way (Da Tweekaz Remix) - Single',2019,1),
 ('3C0nOe05EIt1390bVABLyN','On The Floor','Jennifer Lopez featuring Pitbull','English','Pop','LOVE? (Bonus Version)',2011,1),
+('5tIGuk52YhmumV4dbzzITj','One More','Nippa','English','R&B / Soul','Hope She Hears This',2025,1),
 ('07UFnnK3uPIuKv5Rs9TmXl','Orange Juice','Noah Kahan','English','Alternative / Indie','Stick Season',2022,1),
 ('6qqrTXSdwiJaq8SO0X2lSe','Ordinary','Alex Warren','English','Pop','Ordinary - Single',2024,1),
 ('0vItJLwvxJzu5PPw6o62A6','Our House - Demo','Graham Nash & Joni Mitchell','English','Rock','Déjà Vu (50th Anniversary Deluxe Edition)',1970,1),
@@ -605,6 +610,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('48RrDBpOSSl1aLVCalGl5C','The Monster','Eminem & Rihanna','English','Hip-Hop / Rap','The Marshall Mathers LP2',2013,1),
 ('5yJaXWIErrrsjQ3J0eR5aK','The Night We Met','Lord Huron','English','Indie Rock','Strange Trails',2015,1),
 ('0ct6r3EGTcMLPtrXHDvVjc','The Nights','Avicii','English','Electronic / Dance','The Days / Nights - EP',2014,1),
+('1xXeJqcAD6btXqsr4MU0bg','The Reaper','Little Image','English','Alternative / Indie','KILL THE GHOST',2026,1),
 ('75JFxkI2RXiU7L9VXzMkle','The Scientist','Coldplay','English','Alternative / Indie','A Rush of Blood to the Head',2002,1),
 ('7ugKZR6VSLm7Q13H7iHQOm','The Signs','Tash','English','Electronic / Dance','The Signs - EP',2024,1),
 ('3iEUDvanZwQhLCIqUmCR7N','The Spins','Mac Miller','English','Electronica','Arcade Versions of Mac Miller',2021,2),
