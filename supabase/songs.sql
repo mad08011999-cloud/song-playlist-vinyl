@@ -215,7 +215,7 @@ $$;
 revoke all on function public.song_similar(text, int) from public;
 grant execute on function public.song_similar(text, int) to anon, authenticated;
 
--- ---------- seed: the 457 catalog songs (re-runnable) ----------
+-- ---------- seed: the 465 catalog songs (re-runnable) ----------
 insert into public.song_catalog (id,title,artist,language,genre,album,year,popularity) values
 ('3MjUtNVVq3C8Fn0MP3zhXa','...Baby One More Time','Britney Spears','English','Pop','...Baby One More Time (Deluxe Version)',1998,2),
 ('6b8Be6ljOzmkOmFslEb23P','24K Magic','Bruno Mars','English','Pop','24K Magic',2016,1),
@@ -233,11 +233,15 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('7kWHR2y33EYRT9Z4SVGWvx','After Rain','Dermot Kennedy','English','Singer/Songwriter','After Rain - Single',2016,1),
 ('5c1QJAiC3773EwiZLwHf5x','Again','Lenny Kravitz','English','Rock','Greatest Hits',2000,1),
 ('0C5vCd4id8DxoDM9HSUpBh','Aise Na Pagal Karo','Kalra Saab & Bharath','Hindi/Urdu','Unknown','',null,1),
+('2l3dFxtoSMgMQVyRIUHjpz','Akhiyaan','Mitraz','Hindi/Urdu','Pop','Akhiyaan - Single',2022,1),
+('0qPoQiQIhgyMaP7X78hxri','Akhiyaan Gulaab','Mitraz','Hindi','Bollywood','Teri Baaton Mein Aisa Uljha Jiya (Original Motion Picture Soundtrack) - EP',2024,1),
+('6KvXpACADAz73IPrCgXobL','Alfaazo','Mitraz','Hindi/Urdu','Indian Pop','Alfaazo - Single',2022,1),
 ('6kEpjptnAwt11Atr4cEMe1','All Good Things','Nelly Furtado','English','Pop','Live Session (iTunes Exclusive) - EP',2006,1),
 ('0NlGoUyOJSuSHmngoibVAs','All I Want','Kodaline','English','Alternative / Indie','In a Perfect World (Expanded Edition)',2012,1),
 ('3U4isOIWM3VvDubwSI3y7a','All of Me','John Legend','English','R&B / Soul','Love in the Future (Expanded Edition)',2013,2),
 ('3cfOd4CMv2snFaKAnMdnvK','All Star','Smash Mouth','English','Alternative / Indie','Astro Lounge',1999,2),
 ('4bJygwUKrRgq1stlNXcgMg','All The Things She Said','t.A.T.u.','English','Pop','200 KM/H In the Wrong Lane',2002,1),
+('2rizacJSyD9S1IQUxUxnsK','All We Know','The Chainsmokers','English','Electronic / Dance','Collage - EP',2016,1),
 ('0JiVRyTJcJnmlwCZ854K4p','Alone','Alan Walker','English','Electronic / Dance','Alone - Single',2016,1),
 ('0bMbDctzMmTyK2j74j3nF3','Alone, Pt. II','Alan Walker','English','Electronic / Dance','Alone, Pt. II - Single',2019,2),
 ('0gdWSthwNMJ4TPVya8b0bh','Already Gone','RICEWINE','English','Pop','Already Gone - Single',2021,1),
@@ -302,7 +306,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('4cy0jYlAbtgBmOq05AzDt3','Christmas Island','Ella Fitzgerald','English','Holiday','Ella Wishes You A Swinging Christmas (Expanded Edition)',1960,1),
 ('60wwxj6Dd9NJlirf84wr2c','Clarity (feat. Foxes)','Zedd','English','Electronic / Dance','Clarity (Deluxe Edition)',2012,1),
 ('2GjMaJ7DacMIkgoe8oMXGg','Close To Me','Ellie Goulding','English','Pop','Brightest Blue',2018,1),
-('7BKLCZ1jbUBVqRi2FVlTVw','Closer','The Chainsmokers','English','Electronic / Dance','Collage - EP',2016,2),
+('7BKLCZ1jbUBVqRi2FVlTVw','Closer','The Chainsmokers','English','Electronic / Dance','Collage - EP',2016,3),
 ('4sDbdBjuYQVdNNB4PiHUPo','Coastline','Good Neighbors','English','Unknown','',null,1),
 ('29MAYnmNwruONslO4E1iZD','Como Suenan Las Estrellas','SAIKO','Spanish','Urbano latino','SAKURA',2024,1),
 ('5xEM5hIgJ1jjgcEBfpkt2F','Complicated','Avril Lavigne','English','Pop','Let Go',2002,2),
@@ -324,6 +328,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('6pgTnSZA6ululNCsrhBsZm','Do I Look Like Jesus Christ?!','Dame Atlas','English','Unknown','',null,1),
 ('2yi7HZrBOC4bMUSTcs4VK6','Do You Want to Build a Snowman','Agatha Lee Monn, Katie Lopez, and Kristen Bell','English','Musicals','Frozen (Original Motion Picture Soundtrack)',2013,1),
 ('1zNXF2svmdlNxfS5XeNUgr','Don''t Know Why','Norah Jones','English','Singer/Songwriter','Come Away With Me (Super Deluxe Edition)',2002,1),
+('1i1fxkWeaMmKEB4T7zqbzK','Don''t Let Me Down','The Chainsmokers','English','Electronic / Dance','Collage - EP',2016,1),
 ('4akuf0PPq62BsriUW7m2rJ','Don''t Let Me Down','The Olympians & Lee Fields','English','Soul','Don''t Let Me Down - Single',2026,1),
 ('3PfIrDoz19wz7qK7tYeu62','Don''t Start Now','Dua Lipa','English','Pop','Don''t Start Now - Single',2019,3),
 ('27xkOIER6uDLKALIelHylZ','Don’t Say You Love Me','Jin','English','K-Pop','Echo',2025,1),
@@ -421,6 +426,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('44A0o4jA8F2ZF03Zacwlwx','Je te laisserai des mots','Patrick Watson','English','Alternative / Indie','Je Te Laisserai Des Mots - Single',2010,1),
 ('4G92yYrUs0cvY7G41YRI0z','Jealous','Labrinth','English','Pop','Jealous - Single',2014,1),
 ('0OWrB5fNAY53HKowEtGu7c','Joy (Wouldn''t That Be Good)','Joy Anonymous','English','Electronic / Dance','Joy (Wouldn''t That Be Good) [feat. Elise My Niece & Gud Jon] - Single',2019,1),
+('4roFMBSQp7W4fYVxKMmhA5','Junoon','Mitraz','Hindi/Urdu','Regional Indian','Junoon - Single',2022,1),
 ('2HbCo1YJTZyF8hD3eyFKPN','Just Keep Watching','Tate McRae','English','Pop','F1 The Album',2025,1),
 ('7BqBn9nzAq8spo5e7cZ0dJ','Just the Way You Are','Bruno Mars','English','Pop','Doo-Wops & Hooligans (Deluxe)',2010,1),
 ('3Uwok7aLLQyXhfqNlekSim','Kaise Ho Tum','Divyam Sodhi','Hindi','Indian Pop','Ehsaas - EP',2025,1),
@@ -479,6 +485,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('6f4itfvWzS59Qu7JWorhxn','Movies','Weyes Blood','English','Alternative / Indie','Titanic Rising',2019,1),
 ('003vvx7Niy0yvhvHt4a68B','Mr. Brightside','The Killers','English','Rock','Direct Hits',2003,2),
 ('5DiXcVovI0FcY2s0icWWUu','Mr. Jones','Counting Crows','English','Rock','August and Everything After',1993,1),
+('6oURWs2pULRYC9JAhLEaw8','Muskurahat','Mitraz','Hindi/Urdu','Pop','Muskurahat - Single',2022,1),
 ('0E5eQCAkdX7Mt3sQh2tShz','My Guitar Is Too Loud','Black Sea Dahu','English','Alternative / Indie','Orbit (Instrumental) - EP',2023,1),
 ('38tfi9dtBQQ5Wyt7EL0G3z','My Kind of Woman','Mac DeMarco','English','Alternative / Indie','2',2012,1),
 ('5GbVzc6Ex5LYlLJqzRQhuy','Mystery of Love','Sufjan Stevens','English','Soundtrack','Call Me by Your Name (Original Motion Picture Soundtrack)',2004,1),
@@ -534,7 +541,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('4OSBTYWVwsQhGLF9NHvIbR','Rolling in the Deep','Adele','English','Pop','21',2010,1),
 ('0BGkzaDbOlO8l0PosWFyyt','Romeo.','SohM','English','Unknown','',null,1),
 ('x360cb217420f','Rosalyn','Bon Iver','English','Unknown','',null,1),
-('3FWPoYBDserKdzcattMFGa','Roses (feat. ROZES)','The Chainsmokers','English','Electronic / Dance','Bouquet - EP',2015,1),
+('3FWPoYBDserKdzcattMFGa','Roses (feat. ROZES)','The Chainsmokers','English','Electronic / Dance','Bouquet - EP',2015,2),
 ('6RtPijgfPKROxEzTHNRiDp','Rude','MAGIC!','English','Pop','Don''t Kill the Magic',2013,1),
 ('4iHO9d5IT1Jc0EgMVBROG0','Saawariya','Iqbal Nova, Hiten, and Bandana Datta','Hindi/Urdu','Indian Pop','Saawariya - Single',2025,1),
 ('6osKPJp6kQwZcgUqBteJFN','Safari','Serena','English','Electronic / Dance','Safari - Single',2000,1),
@@ -569,7 +576,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('799ZxMkKLLWdxpXdpogkDi','SOBER','daste.','English','Indie Pop','SOBER - Single',2019,1),
 ('1qDrWA6lyx8cLECdZE7TV7','Somebody That I Used to Know','Gotye feat. Kimbra','English','Alternative / Indie','Making Mirrors',2011,1),
 ('3bNv3VuUOKgrf5hu3YcuRo','Someone Like You','Adele','English','Pop','21',2011,1),
-('1dNIEtp7AY3oDAKCGg2XkH','Something Just Like This','Coldplay','English','Electronic / Dance','Memories...Do Not Open',2017,1),
+('1dNIEtp7AY3oDAKCGg2XkH','Something Just Like This','Coldplay','English','Electronic / Dance','Memories...Do Not Open',2017,2),
 ('1SKPmfSYaPsETbRHaiA18G','Somewhere Only We Know','Keane','English','Pop','Somewhere Only We Know - EP',2004,1),
 ('1Qj8q4Y7868u5q23jPDUS7','SONDER','late monday','English','Pop','SONDER - Single',2026,1),
 ('06CUyVD4i6YQ8X9dXC7mI6','Soundtrack for Your Backseat','sundiver ca','English','Alternative / Indie','Superstar Baby',2019,1),
@@ -673,6 +680,7 @@ insert into public.song_catalog (id,title,artist,language,genre,album,year,popul
 ('76E0QcBrJSXr9wzAA8Xzgi','Yesterday','The Beatles','English','Unknown','Help!',1965,1),
 ('4VijLEUxHEzbWKYL5u9wuN','You Send Me','Aretha Franklin','English','R&B / Soul','Aretha Now',1968,1),
 ('31ouz9wpEfWhzDWsqCMFRP','Young Blood','The Naked and Famous','English','Alternative / Indie','Young Blood (Tiësto & Hardwell Remix) - Single',2012,1),
+('6nbd9EhZimtWBkKgKeURqI','Zehen X Saajna','Mitraz','Hindi/Urdu','Blues','Zehen X Saajna - Single',2024,1),
 ('6UfEFq0rTAvaMvwnUyF9ub','Zulfien','Mehul Mahesh, DJ Anik','Hindi/Urdu','Unknown','',null,1)
 on conflict (id) do update set title=excluded.title,artist=excluded.artist,language=excluded.language,genre=excluded.genre,
   album=excluded.album,year=excluded.year,popularity=excluded.popularity,updated_at=now();
