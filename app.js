@@ -1,4 +1,4 @@
-import * as VP from "./vinylplayer.js?v=vp1";
+import * as VP from "./vinylplayer.js?v=vp2";
 // Poojith's Record Shop — grid view, auth, per-user state, playlists, recommendations. 3D store in store3d.js.
 const SB_URL="https://mazrqepjgdtdraxpcptk.supabase.co",SB_KEY="sb_publishable_-2do3uyVQ4kcl7PfnBeDpw_mWEc7TXN";
 const SITE=location.origin+location.pathname;
