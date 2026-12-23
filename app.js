@@ -1,3 +1,4 @@
+import * as VP from "./vinylplayer.js?v=vp1";
 // Poojith's Record Shop — grid view, auth, per-user state, playlists, recommendations. 3D store in store3d.js.
 const SB_URL="https://mazrqepjgdtdraxpcptk.supabase.co",SB_KEY="sb_publishable_-2do3uyVQ4kcl7PfnBeDpw_mWEc7TXN";
 const SITE=location.origin+location.pathname;
@@ -82,8 +83,11 @@ export function filtered(){const q=$("#q").value.trim().toLowerCase(),L=$("#fLan
   else if(tab==="mine")r=r.filter(s=>s.mine);else if(tab==="pl"){const p=PLAYLISTS.find(p=>p.id===plSel);r=r.filter(s=>p?.items.has(s.id))}
   const cmp={pop:(a,b)=>b.p-a.p||a.t.localeCompare(b.t),title:(a,b)=>a.t.localeCompare(b.t),artist:(a,b)=>a.a.localeCompare(b.a)||a.t.localeCompare(b.t),new:(a,b)=>yr(b)-yr(a),old:(a,b)=>(yr(a)||9999)-(yr(b)||9999)}[so];
   return r.sort(cmp)}
-const sleeveHTML=s=>s.art?`<img loading="lazy" alt="" src="art/${esc(s.id)}.jpg" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'proc',style:'--pg:${pgrad(s)}',innerHTML:'<b>${esc(s.t).replace(/'/g,"&#39;")}</b>'}))">`
+const sleeveHTML=s=>s.art?`<img loading="lazy" alt="" src="art/${esc(s.id)}.jpg" data-fb="${esc(s.id)}">`
   :`<div class="proc" style="--pg:${pgrad(s)}"><b>${esc(s.t)}</b><i>${esc(s.a)}</i></div>`;
+// image errors don't bubble: catch them in the capture phase and swap in the generated sleeve (safe for titles with apostrophes)
+document.addEventListener("error",e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.dataset.fb)return;const s=BYID.get(img.dataset.fb);
+  const d=document.createElement("div");d.className="proc";if(s){d.style.setProperty("--pg",pgrad(s));const b=document.createElement("b");b.textContent=s.t;d.appendChild(b)}img.replaceWith(d)},true);
 function card(s,why){const v=st(s.id);return`<div class="rec" tabindex="0" data-id="${esc(s.id)}" style="--lab:${labelColor(s)}"><div class="wrap"><div class="vinyl"></div><div class="sleeve">${sleeveHTML(s)}</div>
   <div class="badges">${v.liked?"<span>♥</span>":""}${v.want?"<span>🎧</span>":""}${v.played?"<span>✓</span>":""}</div></div>
   <div class="meta"><div class="t">${esc(s.t)}</div><div class="a">${esc(s.a)}</div>${why?`<div class="why">${esc(why)}</div>`:""}<span class="tag">${esc(s.g||"—")}</span>${s.l&&s.l!=="English"?`<span class="tag" style="background:#555">${esc(s.l)}</span>`:""}</div></div>`}
@@ -120,13 +124,24 @@ export function wireActions(root,s,rerender){root.querySelectorAll("[data-act]")
 export function detailsKV(s){return`<div class="kv">${s.al?`<b>Album:</b> ${esc(s.al)}<br>`:""}${s.y?`<b>Year:</b> ${esc(s.y)} · `:""}<b>Language:</b> ${esc(s.l||"—")} · <b>Type:</b> ${esc(s.g||"—")}<br>${s.p?`<b>Saved in</b> ${s.p} post${s.p>1?"s":""}`:""}${s.n?` · <i>${esc(s.n)}</i>`:""}</div>`}
 
 // ---------- detail dialog ----------
-async function openDetail(id){const s=BYID.get(id);if(!s)return;const d=$("#dlg"),b=$("#dlgBody"),sid=spId(s);
-  const draw=()=>{b.innerHTML=`<div class="det" style="--lab:${labelColor(s)}"><div><div class="art"><div class="vinyl"></div><div class="sleeve">${sleeveHTML(s)}</div></div></div>
-   <div><h2>${esc(s.t)}</h2><div class="by">${esc(s.a)}</div><span class="tag">${esc(family(s)[0])}</span>${detailsKV(s)}${actionsHTML(s)}
+let detailMode="details",detailId=null;
+async function openDetail(id,keepMode=false){const s=BYID.get(id);if(!s)return;const d=$("#dlg"),b=$("#dlgBody"),sid=spId(s);
+  if(!keepMode)detailMode="details";detailId=id;
+  let vpCtx=()=>({list:filtered().map(x=>x.id),links,labelColor,family,open:nid=>openDetail(nid,true)});
+  const draw=()=>{VP.stopPlayer();d.classList.toggle("vpmode",detailMode==="vinyl");
+   if(detailMode==="vinyl"){if(!vpCtx().list.includes(s.id))vpCtx=()=>({list:ALL.map(x=>x.id),links,labelColor,family,open:nid=>openDetail(nid,true)});
+     b.innerHTML=VP.modeTabsHTML("vinyl")+VP.playerHTML(s,vpCtx());wireModes();VP.mountPlayer(b,s,vpCtx());return}
+   b.innerHTML=VP.modeTabsHTML("details")+`<div class="det" style="--lab:${labelColor(s)}"><div><div class="art"><div class="vinyl"></div><div class="sleeve">${sleeveHTML(s)}</div></div><button class="btn vpcta" data-dm="vinyl">◉ Listen in Vinyl player</button></div>
+   <div><h2>${esc(s.t)}</h2><div class="by">${esc(s.a)}</div><span class="tag">${esc(family(s)[0])}</span>${detailsKV(s)}
+   ${actionsHTML(s)}
    ${sid?`<iframe style="border-radius:12px;margin-top:10px" src="https://open.spotify.com/embed/track/${sid}?utm_source=generator&theme=0" width="100%" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`:""}</div></div>
-   <h3 style="margin:16px 0 8px">More like this</h3><div class="mlt" id="mlt"><span class="hint">Finding similar records…</span></div>`;wireActions(b,s,draw);fillMLT()};
+   <h3 style="margin:16px 0 8px">More like this</h3><div class="mlt" id="mlt"><span class="hint">Finding similar records…</span></div>`;wireActions(b,s,draw);wireModes();fillMLT()};
+  const wireModes=()=>b.querySelectorAll("[data-dm]").forEach(x=>x.onclick=()=>{if(detailMode!==x.dataset.dm){detailMode=x.dataset.dm;draw();d.scrollTop=0;b.querySelector(`[data-dm="${detailMode}"]`)?.focus({preventScroll:true})}});
   const fillMLT=async()=>{const m=await similar(s,12);const el=$("#mlt");if(!el)return;el.innerHTML=m.map(x=>card(x)).join("");el.onclick=e=>{const r=e.target.closest(".rec");if(r)openDetail(r.dataset.id)}};
   draw();if(!d.open)d.showModal();d.scrollTop=0}
+// closing the dialog stops the turntable and unloads any embedded player so nothing keeps playing
+$("#dlg").addEventListener("close",()=>{VP.stopPlayer();$("#dlgBody").innerHTML="";detailMode="details";$("#dlg").classList.remove("vpmode")});
+document.addEventListener("keydown",e=>{if(detailMode==="vinyl"&&$("#dlg").open&&detailId){const s=BYID.get(detailId);if(s)VP.handleKey(e,s,{list:(filtered().some(x=>x.id===s.id)?filtered():ALL).map(x=>x.id),open:nid=>openDetail(nid,true)})}});
 export const openDetailFn=openDetail;
 document.addEventListener("click",e=>{if(e.target.matches("[data-close]"))e.target.closest("dialog").close()});
 
